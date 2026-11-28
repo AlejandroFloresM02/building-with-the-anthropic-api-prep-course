@@ -1,11 +1,20 @@
 [
   {
-    "task": "Write a single Python function using boto3 that takes an S3 bucket name and returns the total number of objects stored in that bucket, handling pagination with a paginator."
+    "task": "Write a Python function that takes an S3 bucket name and returns the number of objects stored in the bucket using boto3, handling pagination.",
+    "format": "python",
+    "solution_criteria": "The function uses boto3 list_objects_v2 with a paginator, counts all objects across pages, and returns an integer count for the given bucket name.",
+    "restriction": "Must use only the boto3 library and standard library; no more than 15 lines of code; must not download object contents."
   },
   {
-    "task": "Write a single JSON object representing an AWS IAM policy that allows read-only access (s3:GetObject and s3:ListBucket) to only the bucket named 'example-logs' and its objects."
+    "task": "Create a JSON IAM policy document that allows read-only access (s3:GetObject and s3:ListBucket) to the bucket 'reports-prod' and all objects within it, and nothing else.",
+    "format": "json",
+    "solution_criteria": "The JSON is a valid IAM policy with Version '2012-10-17', one Allow statement including s3:GetObject on arn:aws:s3:::reports-prod/* and s3:ListBucket on arn:aws:s3:::reports-prod.",
+    "restriction": "Must not grant any write, delete, or wildcard (s3:*) actions; must not reference any other resources."
   },
   {
-    "task": "Write a regular expression that matches valid AWS EC2 instance IDs, which begin with 'i-' followed by either 8 or 17 lowercase hexadecimal characters."
+    "task": "Write a regular expression that matches valid AWS EC2 instance IDs (for example i-0abc1234def567890 or i-1234abcd), capturing the full ID.",
+    "format": "regex",
+    "solution_criteria": "The regex matches strings starting with 'i-' followed by 8 or 17 lowercase hexadecimal characters and rejects IDs with other lengths or non-hex characters when anchored to the full string.",
+    "restriction": "Must be a single regular expression pattern without lookbehind assertions; should be under 60 characters."
   }
 ]

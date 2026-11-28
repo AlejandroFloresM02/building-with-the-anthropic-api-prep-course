@@ -1,0 +1,617 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">8</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">6.9 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">75.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing a gluten-free and dairy-free plan for a cyclist with celiac disease and lactose intolerance</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178 cm<br><strong>weight:</strong> 72 kg<br><strong>goal:</strong> Build endurance for a 100 km road cycling race while maintaining energy levels; produce a compact, concise one-day meal plan<br><strong>restrictions:</strong> Celiac disease (strictly gluten-free, no wheat, barley, rye, or oats unless certified gluten-free) and lactose intolerance (dairy-free, no milk, cheese, butter, or whey-based products)</td>
+                <td class="criteria">• Plan contains no gluten-containing ingredients and no dairy ingredients<br>• Plan is a compact one-day meal plan covering breakfast, lunch, dinner, and snacks with clear portions or items<br>• Plan includes carbohydrate-rich and protein-containing foods suitable for an endurance cyclist</td>
+                <td class="output"><pre># Race-Day Meal Plan: 100 km Road Race (Gluten-Free, Dairy-Free)
+
+**Athlete:** 178 cm, 72 kg | **Assumed race start:** 08:00 | **Target:** ~3,650 kcal (including on-bike fuel)
+
+## Daily Totals
+
+| Nutrient | Amount | % of Calories |
+|---|---|---|
+| **Calories** | **~3,650 kcal** | 100% |
+| Protein | 153 g | 17% |
+| Carbohydrates | 600 g | 66% |
+| Fat | 71 g | 18% |
+
+## Meal Schedule
+
+**1. Breakfast: 05:00 (573 kcal | P 20 g | C 105 g | F 10 g)**
+- Certified gluten-free rolled oats: 90 g (dry)
+- Fortified unsweetened soy milk: 250 ml
+- Banana: 120 g
+- Honey: 15 g
+
+**2. Pre-Race Snack: 07:00 (282 kcal | P 5 g | C 62 g | F 2 g)**
+- Plain gluten-free rice cakes: 60 g
+- Jam (no gluten-containing ingredients): 20 g
+
+**3. On-Bike Fueling: 08:00 to finish (874 kcal | P 3 g | C 220 g | F 1 g)**
+- Sports drink (dairy-free, gluten-free labeled): 1,500 ml, sipped throughout
+- Banana: 240 g total (two bananas, eaten at about 1 h and 2 h into the race)
+- Energy gels (gluten-free labeled): 3 × 25 g carbohydrate each
+
+**4. Post-Race Recovery Lunch: 12:30 (711 kcal | P 56 g | C 80 g | F 17 g)**
+*Eat within 30–60 minutes of finishing.*
+- Skinless chicken breast, cooked: 150 g
+- Cooked white rice: 250 g
+- Roasted bell pepper and courgette: 150 g
+- Olive oil for roasting: 10 g
+
+**5. Afternoon Snack: 15:30 (358 kcal | P 29 g | C 54 g | F 2 g)**
+- Tuna in water, drained: 100 g
+- Plain gluten-free rice cakes: 40 g
+- Cherry tomatoes: 100 g
+- Grapes: 100 g
+
+**6. Dinner: 18:30 (618 kcal | P 31 g | C 58 g | F 28 g)**
+- Wild salmon, raw weight: 120 g
+- Brown rice pasta (certified gluten-free), cooked: 200 g
+- Tomato sauce (no gluten-containing ingredients): 100 g
+- Extra virgin olive oil: 10 g
+
+**7. Evening Snack: 21:00 (222 kcal | P 10 g | C 21 g | F 11 g)**
+- Plain unsweetened soy yogurt: 150 g
+- Blueberries: 100 g
+- Pumpkin seeds: 15 g
+
+## Notes
+- **Gluten-free check:** Use only oats labeled certified gluten-free. Verify that gels, sports drinks, rice cakes, pasta, and jam are labeled gluten-free, since many contain hidden gluten or are processed on shared lines.
+- **Dairy-free check:** Choose soy milk and soy yogurt fortified with calcium and vitamin D, and read labels for whey or casein.
+- **Timing:** Breakfast is 3 hours before the start. Adjust the schedule if your race starts at a different time, keeping the same spacing.
+- **Hydration:** Add water with meals as needed. The sports drink covers fluid and electrolytes during the race.
+- **Values:** Estimates are based on standard USDA-style nutrition data. Brands vary, so check packaging for exact figures.</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The plan meets all mandatory requirements: it gives a daily calorie total, a macronutrient breakdown, and meals with exact foods, portions, and timing. Gluten-free and dairy-free constraints are respected, with certified gluten-free oats permitted under the stated restriction and soy used in place of dairy. The arithmetic is internally consistent, with per-meal values summing to the daily totals and macro calories matching the calorie target. The main shortfall is that it is not especially compact or concise, given the extra notes and seven meals, but it satisfies the listed criteria well.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing a plan for a combat sports athlete who must make weight in 24 hours with strict calorie and sodium limits</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178<br><strong>weight:</strong> 72<br><strong>goal:</strong> Make the 70 kg weight class at weigh-in in 24 hours while staying energized for competition; provide a compact, concise one-day meal plan<br><strong>restrictions:</strong> Total intake capped at 1,500 kcal and 1,200 mg sodium for the day; no alcohol; avoid high-sodium processed foods and added salt; meals must be simple to prepare with minimal ingredients</td>
+                <td class="criteria">• Total calories stated or implied by the plan do not exceed 1,500 kcal<br>• Total sodium of the planned foods does not exceed 1,200 mg<br>• Plan is concise, covering one day with a short list of meals and no unnecessary commentary<br>• Plan contains no alcohol or high-sodium processed foods</td>
+                <td class="output"><pre># One-Day Meal Plan: Weigh-In Day (70 kg Class)
+
+**Athlete:** 178 cm, 72 kg | **Target:** ~1,440 kcal (under the 1,500 kcal cap) | **Sodium:** ~360 mg (under the 1,200 mg cap) | **Focus:** Low-residue, low-sodium fuel with adequate protein to limit muscle loss
+
+## Daily Totals
+
+| Nutrient | Amount | % of Calories |
+|---|---|---|
+| **Calories** | **~1,440 kcal** | 100% |
+| Protein | 118 g | 33% |
+| Carbohydrates | 163 g | 45% |
+| Fat | 35 g | 22% |
+| Sodium | ~360 mg | Well under 1,200 mg |
+
+## Meal Schedule
+
+**1. Breakfast: 07:00 (467 kcal | P 33 g | C 61 g | F 10 g)**
+- Rolled oats (dry): 60 g
+- Plain nonfat Greek yogurt (unsalted): 200 g
+- Blueberries: 80 g
+- Almonds (unsalted): 10 g
+
+**2. Morning Snack: 10:00 (98 kcal | P 1 g | C 23 g | F 0 g)**
+- Banana: 100 g
+
+**3. Lunch: 12:30 (473 kcal | P 52 g | C 41 g | F 11 g)**
+- Skinless chicken breast, roasted or grilled, no salt: 150 g
+- Cooked white rice: 120 g
+- Steamed broccoli: 100 g
+- Olive oil (for cooking): 5 g
+
+**4. Dinner: 18:30 (401 kcal | P 31 g | C 38 g | F 14 g)**
+- Firm tofu (baked or pan-seared, no salt): 150 g
+- Baked sweet potato: 150 g
+- Fresh spinach, wilted or raw: 80 g
+
+## Notes
+- **Weight cut realism:** Restricting food for 24 hours can reduce body mass by roughly 1 to 1.5 kg through lower glycogen and gut content. Losing the full 2 kg safely is unlikely through food alone. Do not cut further through severe fluid restriction, sweating in heat, or diuretics, as these raise the risk of dizziness, cramps, and poor performance. Confirm the approach with a coach, sports dietitian, or physician, especially if the athlete needs a cut of more than about 3%.
+- **Hydration:** Sip water steadily through the day (roughly 2 to 2.5 L total) rather than restricting fluids.
+- **Sodium check:** Use unsalted or "no salt added" versions of yogurt and tofu, and check tofu labels, since sodium content varies by brand.
+- **After weigh-in:** Rehydrate and eat a carbohydrate-rich meal (e.g., rice, potatoes, or bread without added salt) to refuel before competition.
+- **Values:** Estimates based on standard USDA-style nutrition data using 4/4/9 kcal per gram. Brands vary, so check packaging for exact figures.</pre></td>
+                <td class="score-col"><span class="score score-medium">6</span></td>
+                <td class="reasoning">All mandatory elements are present: a daily calorie total, a macronutrient breakdown, and meals with exact foods, portions, and timing. Calories (about 1,440) and sodium (about 360 mg) are under their caps, and the per-meal macros and totals check out against standard nutrition values. The main shortfall is secondary: the Notes section and the header framing add commentary beyond a compact meal plan, and the 'low-residue' label conflicts with the high-fiber vegetables and fruit included. The core plan is sound, so the score is in the middle range.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing a carbohydrate-controlled plan for a type 1 diabetic triathlete that balances blood sugar with training load</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178 cm<br><strong>weight:</strong> 72 kg<br><strong>goal:</strong> Create a compact, one-day meal plan for a type 1 diabetic triathlete training about 2 hours that uses carbohydrate-controlled meals to stabilize blood sugar around a morning swim-bike-run session<br><strong>restrictions:</strong> Type 1 diabetes (insulin-dependent, carbohydrate counting required); avoid high-glycemic simple sugars outside of training windows; no alcohol; must include a fast-acting carbohydrate option for exercise-related hypoglycemia</td>
+                <td class="criteria">• Plan is a single day of meals with clearly stated carbohydrate amounts in grams for each meal and snack<br>• Carbohydrate distribution is higher around the training session and lower at other times, with a fast-acting carbohydrate option included for hypoglycemia prevention<br>• Plan avoids high-glycemic simple sugars outside training windows and excludes alcohol<br>• Plan is concise, presented as a compact list rather than lengthy explanations</td>
+                <td class="output"><pre># One-Day Meal Plan: Triathlon Training Day (Carb-Controlled, Type 1 Diabetes)
+
+**Athlete:** 178 cm, 72 kg | **Session:** ~2 h swim-bike-run, 07:30–09:30 | **Assumptions:** male, ~30 y, moderately active
+
+## Daily Totals
+
+| Nutrient | Amount | % of Calories | Per kg |
+|---|---|---|---|
+| **Calories** | **~2,600 kcal** | 100% | |
+| Carbohydrates | 324 g | 49% | 4.5 g/kg |
+| Protein | 159 g | 24% | 2.2 g/kg |
+| Fat | 77 g | 26% | 1.1 g/kg |
+
+*Calorie estimate: Mifflin-St Jeor BMR ≈ 1,690 kcal × activity factor ≈ 1.55.*
+
+## Meal Schedule
+
+**1. Pre-Training Breakfast: 06:15 (≈500 kcal | P 24 g | C 88 g | F 6 g)**
+- Rolled oats: 80 g
+- Skim milk: 250 ml
+- Banana: 100 g
+
+**2. In-Session Fuel: 07:30–09:30 (≈210 kcal | P 0 g | C 52 g | F 0 g)**
+- Glucose-electrolyte sports drink (6%): 500 ml (C 30 g), sipped on the bike
+- Energy gel (glucose-based): 1 × 25 g (C 22 g), taken at about the 60-minute mark
+
+**3. Post-Training Recovery: 09:45 (≈290 kcal | P 23 g | C 24 g | F 11 g)**
+- Plain nonfat Greek yogurt: 200 g
+- Blueberries: 100 g
+- Walnuts: 15 g
+
+**4. Lunch: 12:30 (≈500 kcal | P 45 g | C 44 g | F 16 g)**
+- Cooked brown rice: 150 g
+- Cooked skinless chicken breast: 120 g
+- Baby spinach: 60 g
+- Tomato: 100 g
+- Cucumber: 80 g
+- Extra virgin olive oil (dressing): 10 g
+
+**5. Afternoon Snack: 15:30 (≈250 kcal | P 14 g | C 27 g | F 10 g)**
+- Apple: 150 g
+- Low-fat cottage cheese (2%): 100 g
+- Almonds: 15 g
+
+**6. Dinner: 19:00 (≈530 kcal | P 33 g | C 46 g | F 24 g)**
+- Atlantic salmon fillet, raw weight, baked: 120 g
+- Cooked quinoa: 150 g
+- Zucchini: 100 g
+- Bell pepper: 100 g
+- Red onion: 50 g
+- Olive oil for roasting: 5 g
+
+**7. Evening Snack: 21:30 (≈340 kcal | P 20 g | C 43 g | F 10 g)**
+- Whole-grain bread: 2 slices (70 g)
+- Natural peanut butter: 15 g
+- Skim milk: 200 ml
+
+## Hypoglycemia Safety Kit (carry during session, not included in totals)
+- Glucose tablets: 4 × 4 g = 16 g fast-acting carbohydrate
+- Use if BG is below 4.0 mmol/L (70 mg/dL) during or after training. Recheck in 15 minutes and repeat if still low.
+
+## Notes
+- **Insulin:** Carb values are estimates. Adjust bolus and basal doses with your endocrinologist or diabetes educator, especially for the pre-session breakfast and the in-session intake. Exercise often lowers glucose for hours afterward, so check BG before the session, mid-session, after training, and before bed.
+- **Simple sugars:** Glucose-based drink and gel are used only within the training window. Banana at breakfast is the only simple-sugar food outside it, and it is consumed before training.
+- **Recovery:** Protein is spread across six eating occasions (about 20–45 g each), and carbohydrates are timed around the session to replace glycogen.
+- **Budget:** Oats, bananas, brown rice, quinoa, cottage cheese, eggs or canned fish could replace salmon and Greek yogurt at lower cost, with protein adjusted to match.
+- **Values** are estimates from standard USDA-style data. Brands vary, so check labels for exact carbohydrate counts.</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it states a daily calorie total, gives a macronutrient breakdown, and lists exact foods, portions, and timing. Its arithmetic is internally consistent. It avoids alcohol, limits simple sugars to the training window (apart from a pre-session banana), and includes a fast-acting carbohydrate option. The main shortfalls are the modest carb emphasis around the session outside breakfast and in-session intake, and verbosity in the notes relative to the 'compact' request. These are minor to moderate issues on the secondary criteria.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing a travel-friendly plan for a rowing athlete on a competition trip with only a hotel microwave and mini-fridge available</td>
+                <td class="prompt-inputs"><strong>height:</strong> 185 cm<br><strong>weight:</strong> 82 kg<br><strong>goal:</strong> Provide a compact, one-day meal plan for a rowing athlete on a competition trip, using only a hotel microwave and mini-fridge, with travel-friendly foods that support high training load and recovery<br><strong>restrictions:</strong> No stovetop, oven, or blender access; foods must be portable, non-perishable or refrigerator-stable, and require minimal preparation; no shellfish allergy, otherwise no dietary restrictions</td>
+                <td class="criteria">• Provides a single-day meal plan with breakfast, lunch, dinner, and snacks<br>• Uses only foods that can be prepared with a microwave or stored in a mini-fridge, with no stovetop or oven cooking<br>• Includes a protein source and carbohydrate-rich foods appropriate for a rowing athlete's energy and recovery needs<br>• Keeps the plan compact and concise, avoiding excessive detail or multi-day variations</td>
+                <td class="output"><pre># One-Day Meal Plan: Rowing Competition Trip (Training Day)
+
+**Athlete:** 185 cm, 82 kg | **Target:** ~3,670 kcal | **Setup:** Hotel microwave and mini-fridge only
+
+## Daily Totals
+
+| Nutrient | Amount | % of Calories |
+|---|---|---|
+| **Calories** | **~3,670 kcal** | 100% |
+| Protein | 189 g (2.3 g/kg) | 21% |
+| Carbohydrates | 500 g | 54% |
+| Fat | 106 g | 26% |
+
+## Meal Schedule
+
+**1. Breakfast: 06:30 (810 kcal | P 32 g | C 106 g | F 29 g)**
+- Instant rolled oats: 90 g (microwave with milk, about 90 seconds)
+- UHT whole milk: 300 ml (shelf-stable until opened)
+- Banana: 120 g
+- Peanut butter: 25 g
+
+**2. Mid-Morning Snack: 09:30 (470 kcal | P 24 g | C 71 g | F 11 g)**
+- Plain Greek yogurt (2%), refrigerated: 200 g
+- Honey: 20 g
+- Granola (shelf-stable): 40 g
+- Apple: 150 g
+
+**3. Lunch: 12:00 (660 kcal | P 46 g | C 86 g | F 14 g)**
+- Canned tuna in water, drained: 120 g
+- Microwave brown rice pouch (shelf-stable): 250 g
+- Canned kidney beans, drained: 100 g
+- Mixed salad greens: 50 g
+- Tomato: 80 g
+- Olive oil (dressing): 10 g
+
+**4. Afternoon Snack: 14:30 (355 kcal | P 22 g | C 61 g | F 3.5 g)**
+- Whole-grain bread: 70 g (2 slices)
+- Turkey breast deli slices, refrigerated: 60 g
+- Dates: 40 g
+
+**5. Post-Training Recovery: 17:30 (454 kcal | P 16 g | C 65 g | F 14 g)**
+- UHT whole milk: 400 ml
+- Plain rice cakes: 40 g
+- Jam: 20 g
+
+**6. Dinner: 19:00 (500 kcal | P 34 g | C 61 g | F 13 g)**
+- Potato: 300 g (microwave, pierced, 5 to 7 minutes)
+- Canned salmon in water, drained: 120 g
+- Fresh broccoli: 150 g (microwave in a bowl with 2 tbsp water, 2 to 3 minutes)
+- Olive oil: 5 g
+
+**7. Evening Snack: 21:30 (418 kcal | P 14 g | C 50 g | F 21 g)**
+- Raisins: 40 g
+- Almonds: 25 g
+- UHT whole milk: 250 ml
+
+## Notes
+- **Storage:** Keep oats, granola, rice pouches, canned fish and beans, dates, raisins, almonds, and rice cakes at room temperature. Refrigerate Greek yogurt, turkey, salad greens, tomato, and broccoli. Keep UHT milk at room temperature until opened, then refrigerate.
+- **Rest-day adjustment:** On a non-training day, reduce carbohydrates by about 150 to 200 g by trimming the rice, dates, and granola, and keep protein unchanged.
+- **Hydration:** Add electrolyte drinks or water with meals during heavy training.
+- **Values:** Estimates based on standard USDA-style nutrition data. Check packaging for exact figures, since brands vary.</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The plan satisfies every mandatory requirement: it gives a daily calorie total and macro breakdown, and lists timed meals with exact foods and portions. Arithmetic checks out, with meal kcal and macros summing to the daily totals. Foods are appropriate for a rowing athlete with a protein and carbohydrate emphasis, and all preparation uses only a microwave or no cooking. The main shortfall is mild verbosity: the notes section and per-meal macro breakdowns exceed the 'compact and concise' brief, though not severely.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing a vegetarian endurance runner training for a half marathon who needs high-carb fueling and iron-rich foods</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178<br><strong>weight:</strong> 70<br><strong>goal:</strong> Compact, concise one-day meal plan for a half marathon training day with high-carbohydrate fueling and iron-rich foods<br><strong>restrictions:</strong> Vegetarian (no meat or fish; eggs and dairy allowed)</td>
+                <td class="criteria">• Provides a one-day meal plan that is compact and concise<br>• Emphasizes high-carbohydrate foods suited to endurance training fueling<br>• Includes iron-rich vegetarian foods and contains no meat or fish</td>
+                <td class="output"><pre># One-Day Meal Plan: Half-Marathon Training Day (Vegetarian, High-Carb, Iron-Rich)
+
+**Athlete:** 178 cm, 70 kg | **Target:** ~2,850 kcal | **Focus:** High-carb fueling, iron intake, vitamin C for iron absorption
+
+*Assumes a moderately active adult male, about 30 years old. Run is scheduled 16:45–17:45 (60–75 min easy-to-moderate run).*
+
+## Daily Totals
+
+| Nutrient | Amount | % of Calories |
+|---|---|---|
+| **Calories** | **~2,850 kcal** | 100% |
+| Protein | 140 g (2.0 g/kg) | 20% |
+| Carbohydrates | 418 g (6.0 g/kg) | 59% |
+| Fat | 68 g | 21% |
+
+## Meal Schedule
+
+**1. Breakfast: 07:00 (785 kcal | P 30 g | C 124 g | F 18 g)**
+- Rolled oats: 80 g
+- Semi-skimmed cow's milk: 300 ml
+- Banana: 120 g
+- Pumpkin seeds: 15 g
+- Honey: 15 g
+- Orange juice: 150 ml
+
+**2. Mid-Morning Snack: 10:30 (232 kcal | P 17 g | C 39 g | F 1 g)**
+- Plain Greek yogurt (low-fat): 150 g
+- Blueberries: 100 g
+- Dried apricots: 30 g
+
+**3. Lunch: 13:00 (716 kcal | P 32 g | C 112 g | F 16 g)**
+- Cooked green lentils: 180 g
+- Cooked quinoa: 150 g
+- Baby spinach: 60 g
+- Red bell pepper: 100 g
+- Tomato: 100 g
+- Extra virgin olive oil: 10 g (dressing)
+- Wholemeal pitta: 60 g
+
+**4. Pre-Run Snack: 16:00 (202 kcal | P 3 g | C 45 g | F 1 g)**
+- Plain rice cakes: 40 g
+- Strawberry jam (low-sugar): 20 g
+
+**5. Post-Run Dinner: 19:30 (645 kcal | P 39 g | C 84 g | F 17 g)**
+- Firm calcium-set tofu, pan-fried: 120 g
+- Baked sweet potato: 200 g
+- Cooked black beans: 120 g
+- Steamed broccoli: 150 g
+- Olive oil for cooking: 5 g
+- Lemon juice: 15 ml
+
+**6. Evening Snack: 21:00 (267 kcal | P 18 g | C 14 g | F 15 g)**
+- Cottage cheese: 150 g
+- Dark chocolate (70% cocoa): 20 g
+
+## Notes
+- **Iron absorption:** Vitamin C foods (orange juice, pepper, tomato, broccoli, lemon) are paired with iron-rich plant foods (lentils, tofu, beans, spinach, pumpkin seeds, oats). Avoid tea or coffee within 1 hour of iron-rich meals, since tannins reduce absorption.
+- **Iron estimate:** Roughly 20 mg per day from these foods, well above the adult male RDA (8 mg). Exact amounts vary by brand and preparation.
+- **Fueling:** Carbohydrates are concentrated around the run (pre-run snack, post-run dinner) to support glycogen replenishment. Adjust portions if hunger or training volume differs.
+- **Hydration:** Drink water throughout the day. For runs over 60 minutes in heat, add electrolytes.
+- **Values:** Estimates based on standard USDA-style nutrition data. Check package labels for exact figures.
+- **Budget:** Oats, lentils, quinoa, tofu, black beans, bananas, sweet potatoes, and cottage cheese are low-cost, widely available staples.</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The plan satisfies every mandatory requirement: it gives a daily caloric total, a macronutrient breakdown, and fully specified meals with foods, gram portions, and times. Its numbers check out on spot-verification, with meal totals and macros summing to the daily figures and individual food estimates plausible. It is vegetarian and iron-focused with sensible vitamin C pairing, and it emphasizes carbohydrates around the run. The main shortfall is that it is longer than the 'compact, concise' brief calls for, with extra notes and assumptions that add bulk.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing a halal-compliant plan for a Muslim soccer player fasting-adjacent and requiring steady energy across a training day</td>
+                <td class="prompt-inputs"><strong>height:</strong> 182 cm<br><strong>weight:</strong> 76 kg<br><strong>goal:</strong> Sustain steady energy across a full training day of soccer practice and conditioning while eating in a compact one-day meal plan<br><strong>restrictions:</strong> Halal-compliant: no pork or pork derivatives, no alcohol, meat must be halal-certified; plan should be suitable for a fasting-adjacent schedule with a pre-dawn meal and an after-sunset meal</td>
+                <td class="criteria">• Provides a single-day meal plan with no more than four to five meals or snacks<br>• Contains no pork, pork derivatives, or alcohol, and specifies halal-certified meat where meat is included<br>• Meal timing accounts for a fasting-adjacent schedule and spreads carbohydrates and protein to support steady energy through training</td>
+                <td class="output"><pre># One-Day Meal Plan: Halal Training Day (Pre-Dawn and After-Sunset Meals)
+
+**Athlete:** 182 cm, 76 kg | **Target:** ~2,800 kcal | **Focus:** Sustained energy for evening soccer practice and conditioning, with protein spread across the eating window
+
+**Schedule assumption:** Suhoor at 04:30, iftar at sunset (~18:45 in this example, so adjust to local sunset), practice at 20:30-22:00. Eat the pre-training snack 30 minutes before practice.
+
+## Daily Totals
+
+| Nutrient | Amount | % of Calories |
+|---|---|---|
+| **Calories** | **~2,830 kcal** | 100% |
+| Protein | 174 g | 24% |
+| Carbohydrates | 406 g | 56% |
+| Fat | 64 g | 20% |
+
+Carbohydrate intake is about 5.3 g/kg, which suits a high-volume training day. Protein is about 2.3 g/kg, spread across four eating occasions.
+
+## Meal Schedule
+
+**1. Suhoor (Pre-Dawn Meal): 04:30 (934 kcal | P 63 g | C 108 g | F 30 g)**
+- Rolled oats: 100 g
+- Plain nonfat Greek yogurt (halal-friendly dairy): 250 g
+- Whole eggs, cooked: 100 g (about 2 eggs)
+- Banana: 120 g
+- Natural peanut butter: 25 g
+- Water: 500 ml
+
+**2. Iftar (After-Sunset Meal): 18:45 (968 kcal | P 60 g | C 146 g | F 18 g)**
+- Medjool dates: 50 g (2 dates, to break the fast)
+- Cooked brown rice: 250 g
+- Halal-certified chicken breast, cooked: 150 g
+- Baked sweet potato: 200 g
+- Tomato: 100 g
+- Cucumber: 100 g
+- Extra virgin olive oil: 10 g (cooking and dressing)
+- Water: 500 ml
+
+**3. Pre-Training Snack: 20:00 (305 kcal | P 12 g | C 60 g | F 3 g)**
+- Whole-wheat bread: 80 g (2 slices)
+- Honey: 15 g
+- Orange: 130 g
+
+**4. Post-Training Recovery Meal: 22:15 (621 kcal | P 39 g | C 92 g | F 13 g)**
+- Plain nonfat Greek yogurt: 250 g
+- Cooked quinoa: 200 g
+- Blueberries: 100 g
+- Banana: 100 g
+- Raw almonds: 15 g
+- Water: 500 ml (add electrolytes if you sweat heavily)
+
+## Notes
+- **Hydration:** Drink water steadily between suhoor and iftar, and keep fluid intake high during conditioning.
+- **Halal checks:** Choose chicken certified halal. Check yogurt, bread, and peanut butter labels for gelatin, alcohol-based flavorings, or pork-derived additives.
+- **Fasting and training:** Scheduling practice after iftar protects performance and hydration. If you train during daylight fasting hours, consult a sports dietitian or physician about timing and fluid needs.
+- **Budget:** Oats, eggs, bananas, brown rice, sweet potatoes, and Greek yogurt are low-cost staples.
+- **Values:** Estimates use standard USDA-style nutrient data. Brands vary, so check packaging for exact figures.</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The plan meets all mandatory requirements: it gives a daily calorie total, a macronutrient breakdown, and meals with exact foods, portions and times. It contains four meals and snacks, no pork or alcohol, and halal-certified chicken. The timing fits the suhoor and iftar schedule and places carbohydrate-rich snacks around evening practice. Spot-checking per-meal values against standard nutrient data shows they are accurate, with only minor reconciliation gaps in the totals. The plan is compact and directly responsive, so it earns a high score with small deductions for the rounding discrepancy and the thinner fasting-specific hydration guidance.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing a high-protein meal plan for a strength athlete aiming to build muscle during an offseason bulk</td>
+                <td class="prompt-inputs"><strong>height:</strong> 183 cm<br><strong>weight:</strong> 86 kg<br><strong>goal:</strong> Offseason bulk to build muscle mass while supporting heavy strength training; compact one-day meal plan with high protein intake (about 2.2 g per kg body weight)<br><strong>restrictions:</strong> No dairy; no tree nuts; no shellfish</td>
+                <td class="criteria">• Provides a one-day meal plan that meets or exceeds about 190 g of protein<br>• Plan is compact, listing a small number of meals with clear food portions<br>• Excludes all dairy, tree nuts, and shellfish<br>• Total calories are appropriate for a muscle-gaining surplus above maintenance</td>
+                <td class="output"><pre># One-Day Meal Plan: Offseason Bulk (Dairy-Free, No Tree Nuts, No Shellfish)
+
+**Athlete:** 183 cm, 86 kg | **Target:** ~3,260 kcal | **Focus:** High protein for muscle repair, high carbs for heavy training, moderate fat
+
+*Calorie basis: Mifflin-St Jeor BMR ≈ 1,885 kcal (assumes age 25). Multiplied by 1.55 for moderate activity plus heavy lifting ≈ 2,920 kcal maintenance, then a ~340 kcal surplus for lean gain.*
+
+## Daily Totals
+
+| Nutrient | Amount | % of Calories | Per kg body weight |
+|---|---|---|---|
+| **Calories** | **~3,260 kcal** | 100% | ~38 kcal/kg |
+| Protein | 194 g | 24% | 2.26 g/kg |
+| Carbohydrates | 442 g | 54% | 5.1 g/kg |
+| Fat | 83 g | 23% | 1.0 g/kg |
+
+## Meal Schedule
+
+**1. Breakfast: 07:00 (950 kcal | P 47 g | C 132 g | F 28 g)**
+- Rolled oats: 130 g (dry)
+- Whole eggs: 100 g (2 large, scrambled or boiled)
+- Fortified unsweetened soy milk: 300 ml
+- Banana: 120 g
+- Chia seeds: 10 g
+- Blueberries: 80 g
+
+**2. Mid-Morning Snack: 10:30 (305 kcal | P 32 g | C 36 g | F 4 g)**
+- Whole-wheat bread: 80 g (2 slices)
+- Canned tuna in water, drained: 80 g
+- Tomato: 80 g
+
+**3. Lunch: 13:00 (662 kcal | P 48 g | C 80 g | F 16 g)**
+- Cooked chicken breast: 120 g
+- Cooked white rice: 250 g
+- Steamed broccoli: 150 g
+- Extra virgin olive oil: 10 g
+
+**4. Pre-Training Snack: 16:30, about 1 hour before training (512 kcal | P 16 g | C 107 g | F 3 g)**
+- Cooked pasta: 250 g
+- Honey: 15 g
+- Orange: 150 g
+
+**5. Post-Training Dinner: 19:00 (640 kcal | P 37 g | C 64 g | F 26 g)**
+- Baked or pan-seared salmon: 130 g (cooked)
+- Potatoes, boiled and roasted in oil: 300 g
+- Olive oil for roasting: 10 g
+- Raw baby spinach: 100 g
+
+**6. Evening Snack: 21:30 (193 kcal | P 14 g | C 23 g | F 7 g)**
+- Firm tofu, pan-seared or baked: 80 g
+- Apple: 150 g
+
+## Notes
+- **Dairy-free protein and calcium:** Fortified soy milk, tofu, and fish supply calcium and protein. Check labels for hidden dairy (whey, casein, milk solids) in bread and soy milk.
+- **Tree nuts and shellfish:** None are included. Chia seeds and pumpkin seeds are not tree nuts. Canned tuna and salmon are finfish, not shellfish.
+- **Training-day timing:** Eat the pre-training meal about 1 hour before the session. Eat dinner within 1 to 2 hours after training to support recovery.
+- **Adjustments:** If weight gain stalls over 2 weeks, add about 50 g of rice or 15 g of olive oil per day. If weight rises faster than about 0.5 kg per week, reduce carbs by about 50 g.
+- **Budget:** Oats, rice, pasta, potatoes, eggs, bananas, canned tuna, tofu, and frozen broccoli keep costs low. Canned salmon is a cheaper substitute for fresh salmon.
+- **Values:** Estimates are based on standard USDA-style nutrition data. Brands vary, so check packaging for exact figures.</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The plan meets all mandatory requirements: it gives a daily calorie total (~3,260 kcal), a macronutrient breakdown, and meals with exact foods, portions, and timing. Protein reaches ~194 g, the calories sit in a modest surplus over the stated maintenance, and the dairy, tree nut, and shellfish exclusions hold. Deductions are small: the plan is somewhat less compact than requested, and a couple of per-meal macro figures (notably the tofu snack's protein) are slightly overstated.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing a budget-constrained plan for a college swimmer with a limited weekly food budget and no kitchen access</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180 cm<br><strong>weight:</strong> 75 kg<br><strong>goal:</strong> Write a compact, concise one-day meal plan that fuels a college swimmer training about two hours daily with adequate protein and carbohydrates, using a limited weekly food budget of $45 and no kitchen access (no stove, oven, or microwave, so all items must be ready-to-eat or require only a cold water source)<br><strong>restrictions:</strong> No kitchen access; weekly food budget of $45; no tree nut allergy; no vegetarian or vegan restrictions</td>
+                <td class="criteria">• Provides a single-day meal plan with specific foods and portions that requires no cooking or heating<br>• Total estimated daily cost fits within the weekly budget of $45 divided by seven days (about $6.40 per day)<br>• Meets a daily intake of roughly 120 g protein and 400 g carbohydrates appropriate for a 75 kg athlete in heavy training</td>
+                <td class="output"><pre></pre></td>
+                <td class="score-col"><span class="score score-low">1</span></td>
+                <td class="reasoning">The solution to evaluate is blank. It fails every mandatory requirement: it provides no single-day meal plan, no daily caloric total, no macronutrient breakdown, and no meals with foods, portions, or timing. It also cannot satisfy the cost, protein (~120 g), or carbohydrate (~400 g) criteria. Under the rules, any mandatory violation caps the score at 3 or lower, and a completely empty response warrants the lowest possible score.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

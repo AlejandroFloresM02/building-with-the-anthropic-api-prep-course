@@ -1,0 +1,126 @@
+[
+  {
+    "prompt_inputs": {
+      "height": "178",
+      "weight": "70",
+      "goal": "Compact, concise one-day meal plan for a half marathon training day with high-carbohydrate fueling and iron-rich foods",
+      "restrictions": "Vegetarian (no meat or fish; eggs and dairy allowed)"
+    },
+    "solution_criteria": [
+      "Provides a one-day meal plan that is compact and concise",
+      "Emphasizes high-carbohydrate foods suited to endurance training fueling",
+      "Includes iron-rich vegetarian foods and contains no meat or fish"
+    ],
+    "task_description": "Write a compact concise one day meal plan for a single athlete",
+    "scenario": "Testing a vegetarian endurance runner training for a half marathon who needs high-carb fueling and iron-rich foods"
+  },
+  {
+    "prompt_inputs": {
+      "height": "185 cm",
+      "weight": "82 kg",
+      "goal": "Provide a compact, one-day meal plan for a rowing athlete on a competition trip, using only a hotel microwave and mini-fridge, with travel-friendly foods that support high training load and recovery",
+      "restrictions": "No stovetop, oven, or blender access; foods must be portable, non-perishable or refrigerator-stable, and require minimal preparation; no shellfish allergy, otherwise no dietary restrictions"
+    },
+    "solution_criteria": [
+      "Provides a single-day meal plan with breakfast, lunch, dinner, and snacks",
+      "Uses only foods that can be prepared with a microwave or stored in a mini-fridge, with no stovetop or oven cooking",
+      "Includes a protein source and carbohydrate-rich foods appropriate for a rowing athlete's energy and recovery needs",
+      "Keeps the plan compact and concise, avoiding excessive detail or multi-day variations"
+    ],
+    "task_description": "Write a compact concise one day meal plan for a single athlete",
+    "scenario": "Testing a travel-friendly plan for a rowing athlete on a competition trip with only a hotel microwave and mini-fridge available"
+  },
+  {
+    "prompt_inputs": {
+      "height": "178 cm",
+      "weight": "72 kg",
+      "goal": "Build endurance for a 100 km road cycling race while maintaining energy levels; produce a compact, concise one-day meal plan",
+      "restrictions": "Celiac disease (strictly gluten-free, no wheat, barley, rye, or oats unless certified gluten-free) and lactose intolerance (dairy-free, no milk, cheese, butter, or whey-based products)"
+    },
+    "solution_criteria": [
+      "Plan contains no gluten-containing ingredients and no dairy ingredients",
+      "Plan is a compact one-day meal plan covering breakfast, lunch, dinner, and snacks with clear portions or items",
+      "Plan includes carbohydrate-rich and protein-containing foods suitable for an endurance cyclist"
+    ],
+    "task_description": "Write a compact concise one day meal plan for a single athlete",
+    "scenario": "Testing a gluten-free and dairy-free plan for a cyclist with celiac disease and lactose intolerance"
+  },
+  {
+    "prompt_inputs": {
+      "height": "183 cm",
+      "weight": "86 kg",
+      "goal": "Offseason bulk to build muscle mass while supporting heavy strength training; compact one-day meal plan with high protein intake (about 2.2 g per kg body weight)",
+      "restrictions": "No dairy; no tree nuts; no shellfish"
+    },
+    "solution_criteria": [
+      "Provides a one-day meal plan that meets or exceeds about 190 g of protein",
+      "Plan is compact, listing a small number of meals with clear food portions",
+      "Excludes all dairy, tree nuts, and shellfish",
+      "Total calories are appropriate for a muscle-gaining surplus above maintenance"
+    ],
+    "task_description": "Write a compact concise one day meal plan for a single athlete",
+    "scenario": "Testing a high-protein meal plan for a strength athlete aiming to build muscle during an offseason bulk"
+  },
+  {
+    "prompt_inputs": {
+      "height": "178 cm",
+      "weight": "72 kg",
+      "goal": "Create a compact, one-day meal plan for a type 1 diabetic triathlete training about 2 hours that uses carbohydrate-controlled meals to stabilize blood sugar around a morning swim-bike-run session",
+      "restrictions": "Type 1 diabetes (insulin-dependent, carbohydrate counting required); avoid high-glycemic simple sugars outside of training windows; no alcohol; must include a fast-acting carbohydrate option for exercise-related hypoglycemia"
+    },
+    "solution_criteria": [
+      "Plan is a single day of meals with clearly stated carbohydrate amounts in grams for each meal and snack",
+      "Carbohydrate distribution is higher around the training session and lower at other times, with a fast-acting carbohydrate option included for hypoglycemia prevention",
+      "Plan avoids high-glycemic simple sugars outside training windows and excludes alcohol",
+      "Plan is concise, presented as a compact list rather than lengthy explanations"
+    ],
+    "task_description": "Write a compact concise one day meal plan for a single athlete",
+    "scenario": "Testing a carbohydrate-controlled plan for a type 1 diabetic triathlete that balances blood sugar with training load"
+  },
+  {
+    "prompt_inputs": {
+      "height": "182 cm",
+      "weight": "76 kg",
+      "goal": "Sustain steady energy across a full training day of soccer practice and conditioning while eating in a compact one-day meal plan",
+      "restrictions": "Halal-compliant: no pork or pork derivatives, no alcohol, meat must be halal-certified; plan should be suitable for a fasting-adjacent schedule with a pre-dawn meal and an after-sunset meal"
+    },
+    "solution_criteria": [
+      "Provides a single-day meal plan with no more than four to five meals or snacks",
+      "Contains no pork, pork derivatives, or alcohol, and specifies halal-certified meat where meat is included",
+      "Meal timing accounts for a fasting-adjacent schedule and spreads carbohydrates and protein to support steady energy through training"
+    ],
+    "task_description": "Write a compact concise one day meal plan for a single athlete",
+    "scenario": "Testing a halal-compliant plan for a Muslim soccer player fasting-adjacent and requiring steady energy across a training day"
+  },
+  {
+    "prompt_inputs": {
+      "height": "178",
+      "weight": "72",
+      "goal": "Make the 70 kg weight class at weigh-in in 24 hours while staying energized for competition; provide a compact, concise one-day meal plan",
+      "restrictions": "Total intake capped at 1,500 kcal and 1,200 mg sodium for the day; no alcohol; avoid high-sodium processed foods and added salt; meals must be simple to prepare with minimal ingredients"
+    },
+    "solution_criteria": [
+      "Total calories stated or implied by the plan do not exceed 1,500 kcal",
+      "Total sodium of the planned foods does not exceed 1,200 mg",
+      "Plan is concise, covering one day with a short list of meals and no unnecessary commentary",
+      "Plan contains no alcohol or high-sodium processed foods"
+    ],
+    "task_description": "Write a compact concise one day meal plan for a single athlete",
+    "scenario": "Testing a plan for a combat sports athlete who must make weight in 24 hours with strict calorie and sodium limits"
+  },
+  {
+    "prompt_inputs": {
+      "height": "180 cm",
+      "weight": "75 kg",
+      "goal": "Write a compact, concise one-day meal plan that fuels a college swimmer training about two hours daily with adequate protein and carbohydrates, using a limited weekly food budget of $45 and no kitchen access (no stove, oven, or microwave, so all items must be ready-to-eat or require only a cold water source)",
+      "restrictions": "No kitchen access; weekly food budget of $45; no tree nut allergy; no vegetarian or vegan restrictions"
+    },
+    "solution_criteria": [
+      "Provides a single-day meal plan with specific foods and portions that requires no cooking or heating",
+      "Total estimated daily cost fits within the weekly budget of $45 divided by seven days (about $6.40 per day)",
+      "Meets a daily intake of roughly 120 g protein and 400 g carbohydrates appropriate for a 75 kg athlete in heavy training"
+    ],
+    "task_description": "Write a compact concise one day meal plan for a single athlete",
+    "scenario": "Testing a budget-constrained plan for a college swimmer with a limited weekly food budget and no kitchen access"
+  }
+]
