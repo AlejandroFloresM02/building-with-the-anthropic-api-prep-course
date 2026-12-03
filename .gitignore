@@ -5,3 +5,11 @@
 
 # macOS Finder metadata
 .DS_Store
+
+# Course assets: keep binaries and datasets out of the repo (code only)
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.zip
+*.csv
